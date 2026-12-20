@@ -16,7 +16,7 @@ logger = logging.getLogger(__name__)
 
 # ===== REMOVE FEED =====
 
-def remove_feed(pager: Pager, feeds: list[Feed], feed_caches: list[FeedCache]) -> None:
+def remove_feed(pager: Pager[Feed], feeds: list[Feed], feed_caches: list[FeedCache]) -> None:
     logger.info("Remove feed flow started")
 
     if not feeds:
@@ -46,7 +46,12 @@ def remove_feed(pager: Pager, feeds: list[Feed], feed_caches: list[FeedCache]) -
 
 # ===== ADD FEED =====
 
-def _is_duplicate(site_url, feed_url, name, feeds) -> bool:
+def _is_duplicate(
+    site_url: str | None,
+    feed_url: str | None,
+    name: str,
+    feeds: list[Feed],
+) -> bool:
     duplicate = any(
         (site_url is not None and feed.site_url == site_url) or
         (feed_url is not None and feed.feed_url == feed_url) or
@@ -115,7 +120,7 @@ def add_feed(feeds: list[Feed], feed_caches: list[FeedCache]) -> None:
 
 # ===== VIEW FEED =====
 
-def view_feed(pager: Pager, feed_caches: list[FeedCache]) -> None:
+def view_feed(pager: Pager[Feed], feed_caches: list[FeedCache]) -> None:
     logger.info("View feed flow started")
 
     feed = input_feed_selection(pager)

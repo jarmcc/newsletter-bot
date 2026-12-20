@@ -95,7 +95,7 @@ def _refresh_entry_from_url(
     return ExtractionResult(extracted_text, extracted_title, extracted_date, response)
 
 
-def _extract_rss_content(entry) -> str | None:
+def _extract_rss_content(entry: dict[str, Any]) -> str | None:
     """Extract and clean article text directly from RSS feed data."""
     content_list = entry.get('content', [{}])
     content_html = content_list[0].get('value') or entry.get('description')

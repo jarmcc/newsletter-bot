@@ -1,5 +1,7 @@
 import logging
 from dataclasses import asdict
+from pathlib import Path
+from typing import Any, cast
 
 from path_config import RUNTIME_DIR
 from .data_manager import load_file_data, overwrite_file_data
@@ -12,14 +14,14 @@ logger = logging.getLogger(__name__)
 FEED_CACHE_FILE = RUNTIME_DIR / "feed_cache.json"
 
 
-def load_feed_caches(path=FEED_CACHE_FILE) -> list[FeedCache]:
+def load_feed_caches(path: Path = FEED_CACHE_FILE) -> list[FeedCache]:
     logger.debug(f"Loading feed cache from {path}")
-    data = load_file_data(path, default=[])
+    data = cast(list[dict[str, Any]], load_file_data(path, default=[]))
     logger.info(f"Loaded {len(data)} feed cache entries")
     return [FeedCache.from_dict(c) for c in data]
 
 
-def save_feed_caches(caches: list[FeedCache], path=FEED_CACHE_FILE) -> None:
+def save_feed_caches(caches: list[FeedCache], path: Path = FEED_CACHE_FILE) -> None:
     logger.info(f"Saving {len(caches)} feed cache entries to {path}")
     overwrite_file_data([asdict(c) for c in caches], path)
     logger.debug("Feed cache saved successfully")

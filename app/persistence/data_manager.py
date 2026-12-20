@@ -1,8 +1,9 @@
 import json
 import logging
 from pathlib import Path
+from typing import Any
 
-def load_file_data(path: Path, default=None) -> list | dict:
+def load_file_data(path: Path, default: Any = None) -> Any:
     logger = logging.getLogger(__name__)
 
     try:
@@ -20,6 +21,6 @@ def load_file_data(path: Path, default=None) -> list | dict:
         logger.error(f"Invalid JSON in file: {e}")
         raise
 
-def overwrite_file_data(data, path) -> None:
+def overwrite_file_data(data: Any, path: Path) -> None:
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(data, f, indent=4)

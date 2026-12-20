@@ -1,6 +1,12 @@
+from collections.abc import Callable
+from typing import Any, ParamSpec, TypeVar
+
 from tqdm import tqdm as _tqdm
 
 from .. import constants
+
+P = ParamSpec("P")
+T = TypeVar("T")
 
 DEFAULT_BAR_FORMAT = (
     " " * constants.CENTER_MARGIN +
@@ -9,13 +15,13 @@ DEFAULT_BAR_FORMAT = (
 )
 
 
-def app_tqdm(*args, **kwargs):
+def app_tqdm(*args: Any, **kwargs: Any) -> Any:
     kwargs.setdefault("ncols", constants.CONTENT_WIDTH + constants.CENTER_MARGIN)
     kwargs.setdefault("bar_format", DEFAULT_BAR_FORMAT)
     return _tqdm(*args, **kwargs)
 
 
-def run_with_spinner(message: str, func, *args, **kwargs):
+def run_with_spinner(message: str, func: Callable[P, T], *args: P.args, **kwargs: P.kwargs) -> T:
     import itertools
     import sys
     import threading

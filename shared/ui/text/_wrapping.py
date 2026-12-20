@@ -46,7 +46,7 @@ def _wrap_paragraph(paragraph: str, width: int) -> list[str]:
     leading_ws = paragraph[:len(paragraph) - len(paragraph.lstrip())]
     words = paragraph.split()
     idx = 0
-    lines = []
+    lines: list[str] = []
     current = leading_ws
 
     while idx < len(words):
@@ -67,7 +67,7 @@ def wrap_lines(text: str, width: int) -> list[str]:
     preserved as empty lines in the output. Pure line-breaking — no
     indent, no alignment.
     """
-    lines = []
+    lines: list[str] = []
 
     for paragraph in text.split("\n"):
         if not paragraph.strip():

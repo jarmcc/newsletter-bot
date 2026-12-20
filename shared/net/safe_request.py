@@ -41,10 +41,10 @@ def safe_get(
             response.raise_for_status()
             return response
 
-        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as e:
+        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError):
             time.sleep(wait * 2**attempt)
 
-        except requests.exceptions.RequestException as e:
+        except requests.exceptions.RequestException:
             return None
 
     return None

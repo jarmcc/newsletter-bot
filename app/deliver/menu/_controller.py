@@ -54,6 +54,7 @@ class MenuController:
             case 0: self.state = State.EDIT
             case 1: preview_newsletter(self.path)
             case 2: confirm_details()
+            case _: pass
 
     def handle_edit_input(self, option: int | None) -> None:
         match option:
@@ -62,6 +63,7 @@ class MenuController:
             case 2: self._open_recipient(RecipientType.CC)
             case 3: self._open_recipient(RecipientType.BCC)
             case 4: self.state = State.MAIN
+            case _: pass
 
     def handle_recipient_input(self, label: str) -> None:
         if self.recipient_type is None:
@@ -72,6 +74,7 @@ class MenuController:
             case "Remove individual or group": self.recipient_manager.remove(self.recipient_type)
             case "Edit address book": self.state = State.ADDRESS_BOOK
             case "Back": self.state = State.EDIT
+            case _: pass
 
     def result(self):
         return self.draft.em, list(self.draft.to_addrs)

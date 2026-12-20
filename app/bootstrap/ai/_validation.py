@@ -1,4 +1,5 @@
 import logging
+from typing import Any, cast
 from enum import Enum, auto
 
 from google import genai
@@ -20,7 +21,9 @@ def _get_error_reason(e: ClientError) -> str | None:
     details = getattr(e, "details", None)
     if not isinstance(details, dict):
         return None
-    return index_error_details(details).get('ErrorInfo', {}).get('reason')
+    typed_details = cast(dict[str, Any], details)
+    reason = index_error_details(typed_details).get('ErrorInfo', {}).get('reason')
+    return reason if isinstance(reason, str) else None
 
 
 def validate_api_key(api_key: str) -> ApiKeyValidationResult:

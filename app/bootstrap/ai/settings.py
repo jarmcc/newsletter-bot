@@ -1,6 +1,5 @@
 import logging
 import time
-from typing import Literal
 
 from ._edit_flow import prompt_and_save_api_key
 from ._display import display_ai_details
@@ -31,14 +30,15 @@ def run_ai_settings() -> None:
     logger.info("AI settings closed")
 
 
-def _handle_user_input(user_input: int | None, env_vars: dict) -> bool:
+def _handle_user_input(user_input: int | None, env_vars: dict[str, str]) -> bool:
     match user_input:
         case 0: env_vars = _edit_api_key(env_vars)
         case 1: return True
+        case _: pass
     return False
 
 
-def _edit_api_key(env_vars: dict) -> dict:
+def _edit_api_key(env_vars: dict[str, str]) -> dict[str, str]:
     if prompt_and_save_api_key(env_vars, cancel_word="back"):
         time.sleep(PAUSE_SHORT)
     return read_env()

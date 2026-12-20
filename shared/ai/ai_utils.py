@@ -1,7 +1,7 @@
 import time
 import logging
 from enum import Enum, auto
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, cast
 
 from .ai_client import AIClientError
 from .google_errors import index_error_details
@@ -26,7 +26,7 @@ def _identify_client_error(e: AIClientError) -> tuple[PromptError, int | None]:
         logger.debug("Non-Gemini structured error")
         return (PromptError.OTHER, None)
 
-    entries = index_error_details(details)
+    entries = index_error_details(cast(dict[str, Any], details))
     retry = entries.get('RetryInfo')
     quota = entries.get('QuotaFailure', {}).get('violations', [{}])[0]
 

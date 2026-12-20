@@ -1,4 +1,5 @@
 import logging
+from collections.abc import Callable
 
 from ._display import display_blocklist
 from ._handlers import handle_view_blocklist, remove_domain, remove_path
@@ -33,10 +34,11 @@ def _handle_user_input(option: int | None, blocklist: dict[str, list[str]]) -> b
         case 1: _flow(remove_path, blocklist)
         case 2: _flow(handle_view_blocklist, blocklist)
         case 3: return True
+        case _: pass
     return False
 
 
-def _flow(handler_fn, blocklist: dict[str, list[str]]) -> None:
+def _flow(handler_fn: Callable[[dict[str, list[str]]], None], blocklist: dict[str, list[str]]) -> None:
     display_blocklist(blocklist, clear=True)
     screen.divider()
     widgets.blank()

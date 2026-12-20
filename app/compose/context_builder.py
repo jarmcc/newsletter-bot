@@ -1,7 +1,9 @@
 from datetime import datetime
+from typing import Any
+
 from models import Article
 
-def generate_context(title, summary, articles: list[Article]) -> dict:
+def generate_context(title: str, summary: str, articles: list[Article]) -> dict[str, Any]:
     return {
         "title": title,
         "date": datetime.now().strftime("%B %d, %Y"),

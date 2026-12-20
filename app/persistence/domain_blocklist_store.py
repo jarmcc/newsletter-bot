@@ -1,4 +1,5 @@
 import logging
+from pathlib import Path
 from urllib.parse import urlparse
 from typing import cast
 
@@ -11,20 +12,20 @@ logger = logging.getLogger(__name__)
 DOMAIN_BLOCKLIST_FILE = CONFIG_DIR / "domain_blocklist.json"
 
 
-def load_domain_blocklist(path=DOMAIN_BLOCKLIST_FILE) -> dict[str, list[str]]:
+def load_domain_blocklist(path: Path = DOMAIN_BLOCKLIST_FILE) -> dict[str, list[str]]:
     logger.debug("Loading domain blocklist from %s", path)
     blocklist = load_file_data(path, default={})
     logger.debug("Loaded %d domain blocklist entries", len(blocklist))
     return cast(dict[str, list[str]], blocklist)
 
 
-def save_domain_blocklist(blocklist: dict, path=DOMAIN_BLOCKLIST_FILE) -> None:
+def save_domain_blocklist(blocklist: dict[str, list[str]], path: Path = DOMAIN_BLOCKLIST_FILE) -> None:
     logger.debug("Saving domain blocklist to %s", path)
     overwrite_file_data(blocklist, path)
     logger.debug("Domain blocklist saved")
 
 
-def add_to_blocklist(link: str):
+def add_to_blocklist(link: str) -> None:
     logger.debug("Adding link to blocklist: %s", link)
     blocklist = load_domain_blocklist()
 

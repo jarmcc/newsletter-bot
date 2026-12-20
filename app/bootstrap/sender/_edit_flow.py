@@ -10,7 +10,7 @@ from shared.prompts import ask
 logger = logging.getLogger(__name__)
 
 
-def prompt_and_save_sender_details(env_vars: dict, *, cancel_word: str | None) -> bool:
+def prompt_and_save_sender_details(env_vars: dict[str, str], *, cancel_word: str | None) -> bool:
     """Prompt until valid sender details are entered (or the user cancels), then persist them.
     Returns True if saved, False if cancelled. Writes to disk itself — callers
     don't need to call write_env afterward."""

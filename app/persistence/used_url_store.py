@@ -1,4 +1,6 @@
 import logging
+from pathlib import Path
+from typing import cast
 
 from models import Article
 from .data_manager import load_file_data, overwrite_file_data
@@ -9,14 +11,15 @@ logger = logging.getLogger(__name__)
 URLS_FILE = RUNTIME_DIR / "used_urls.json"
 
 
-def load_used_urls(path=URLS_FILE) -> set[str]:
+def load_used_urls(path: Path = URLS_FILE) -> set[str]:
     logger.debug(f"Loading used URLs from {path}")
-    urls = set(load_file_data(path, default=[]))
+    loaded = load_file_data(path, default=[])
+    urls: set[str] = set(cast(list[str], loaded))
     logger.info(f"Loaded {len(urls)} used URLs")
     return urls
 
 
-def save_used_urls(articles: list[Article], path=URLS_FILE) -> None:
+def save_used_urls(articles: list[Article], path: Path = URLS_FILE) -> None:
     used_urls = load_used_urls()
     new_urls = {article.link for article in articles}
     merged = used_urls | new_urls

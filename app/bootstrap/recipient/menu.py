@@ -1,4 +1,5 @@
 import logging
+from collections.abc import Callable
 
 from ._display import display_address_book, display_groups
 from ._handlers import add_group, remove_group, handle_view_members
@@ -34,10 +35,11 @@ def _handle_user_input(option: int | None, book: AddressBook) -> bool:
         case 1: _flow(remove_group, book)
         case 2: _flow(handle_view_members, book)
         case 3: return True
+        case _: pass
     return False
 
 
-def _flow(handler_fn, book: AddressBook) -> None:
+def _flow(handler_fn: Callable[[AddressBook], None], book: AddressBook) -> None:
     display_groups(book, clear=True)
     screen.divider()
     widgets.blank()

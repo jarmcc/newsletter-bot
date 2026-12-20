@@ -3,6 +3,7 @@ import logging
 from ._display import display_article_details, display_article_list, display_all_articles, display_confirm
 from ._input_helpers import input_article_selection
 from app.persistence import add_to_blocklist
+from models import Article
 from shared.core import Pager
 from shared.ui import widgets
 from shared.prompts import confirmation
@@ -10,7 +11,7 @@ from shared.prompts import confirmation
 logger = logging.getLogger(__name__)
     
 
-def move_article(from_pager: Pager, to_pager: Pager, prompt: str, letters: bool = False, add: bool = True) -> None:
+def move_article(from_pager: Pager[Article], to_pager: Pager[Article], prompt: str, letters: bool = False, add: bool = True) -> None:
     if from_pager.is_empty:
         logger.warning("No articles to select from.")
         widgets.blank()
@@ -31,7 +32,7 @@ def move_article(from_pager: Pager, to_pager: Pager, prompt: str, letters: bool 
     return
 
 
-def view_article(available: Pager, selected: Pager) -> None:
+def view_article(available: Pager[Article], selected: Pager[Article]) -> None:
     display_all_articles(available, selected)
     widgets.blank()
     article = input_article_selection(available, selected)
@@ -43,7 +44,7 @@ def view_article(available: Pager, selected: Pager) -> None:
     widgets.m_input("Press 'enter' to go back.")
 
 
-def mark_as_junk(available: Pager) -> None:
+def mark_as_junk(available: Pager[Article]) -> None:
     if available.is_empty:
         logger.warning("No articles to select from.")
         widgets.blank()
@@ -68,7 +69,7 @@ def mark_as_junk(available: Pager) -> None:
     widgets.notify("Article marked as junk and will not appear again.")
 
 
-def confirm_selected(selected: Pager) -> bool:
+def confirm_selected(selected: Pager[Article]) -> bool:
     if selected.is_empty:
         widgets.notify("ERROR: No articles selected. Please select before finishing.")
         return False

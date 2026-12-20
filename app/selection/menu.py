@@ -13,8 +13,8 @@ logger = logging.getLogger(__name__)
 
 def _handle_user_input(
         user_input: PaginationSelectResult | None,
-        available: Pager,
-        selected: Pager
+        available: Pager[Article],
+        selected: Pager[Article]
     ) -> bool:
     if user_input is None:
         return False
@@ -24,7 +24,7 @@ def _handle_user_input(
             case False, Navigation.NEXT: available.next_page()
             case False, Navigation.PREV: available.prev_page()
             case True, Navigation.NEXT: selected.next_page()
-            case False, Navigation.PREV: selected.prev_page()
+            case True, Navigation.PREV: selected.prev_page()
         return False
 
     match user_input.item_index:
@@ -33,6 +33,7 @@ def _handle_user_input(
         case 2: view_article(available, selected)
         case 3: mark_as_junk(available)
         case 4: return confirm_selected(selected)
+        case _: pass
     return False
 
 
@@ -41,7 +42,7 @@ def _handle_user_input(
 def run_selection_menu(articles: list[Article]) -> list[Article]:
     logger.info("Running selection menu")
     available = Pager(articles, ARTICLES_PER_PAGE)
-    selected = Pager([], ARTICLES_PER_PAGE)
+    selected: Pager[Article] = Pager([], ARTICLES_PER_PAGE)
     options = [
         "Add article to selected", 
         "Remove selected article", 

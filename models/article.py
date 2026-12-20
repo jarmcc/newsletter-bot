@@ -24,7 +24,7 @@ class Article:
         if not self.link.startswith(('http://', 'https://')):
             raise ValueError(f"Invalid URL: {self.link}")
 
-    def to_dict(self):
+    def to_dict(self) -> dict[str, str | None]:
         return {
             "title": self.title,
             "summary": self.summary,
@@ -32,7 +32,7 @@ class Article:
             "source": self.source
         }
 
-    def is_recent(self, days=14):
+    def is_recent(self, days: int = 14) -> bool:
         if self.pub_date:
             return self.pub_date > datetime.now() - timedelta(days=days)
         return True

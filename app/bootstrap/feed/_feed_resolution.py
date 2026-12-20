@@ -1,8 +1,9 @@
 import re
+from typing import Any, cast
 from urllib.parse import urljoin, urlparse
 
 import requests
-import feedparser
+import feedparser # type: ignore
 from bs4 import BeautifulSoup
 
 from shared.core import is_valid_url_format
@@ -84,7 +85,7 @@ def _check_feed_url(
     if response is None:
         return None
 
-    feed = feedparser.parse(response.content)
+    feed = cast(Any, feedparser).parse(response.content)
     if feed.entries:
         return response
 
@@ -94,11 +95,13 @@ def _check_feed_url(
     return response
 
 
-def _extract_site_url_from_feed(feed: feedparser.FeedParserDict) -> str | None:
+def _extract_site_url_from_feed(feed: Any) -> str | None:
     """Extract the site URL from a parsed feed's metadata when available."""
-    feed_metadata = feed.feed
-    if isinstance(feed_metadata, dict):  # to make Pylance happy...
-        return feed_metadata.get("link")
+    feed_metadata = getattr(feed, "feed", None)
+    if isinstance(feed_metadata, dict):
+        feed_dict = cast(dict[str, Any], feed_metadata)
+        link = feed_dict.get("link")
+        return link if isinstance(link, str) else None
     return None
 
 
@@ -115,7 +118,7 @@ def resolve_feed_urls(
     returns a pair of URLs: the site URL and the resolved feed URL.
     """
     # 1. Check if the response itself is already a valid feed
-    feed = feedparser.parse(response.content)
+    feed = cast(Any, feedparser).parse(response.content)
     if feed.entries:
         return _extract_site_url_from_feed(feed), response.url
 

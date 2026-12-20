@@ -6,7 +6,7 @@ from ._validation import is_valid_sender_details
 logger = logging.getLogger(__name__)
 
 
-def run_sender_setup(env_vars: dict) -> dict:
+def run_sender_setup(env_vars: dict[str, str]) -> dict[str, str]:
     logger.info("Running sender setup")
     email = env_vars.get("EMAIL_ADDRESS", "")
     app_password = env_vars.get("EMAIL_APP_PASSWORD", "")

@@ -6,7 +6,7 @@ from ._validation import validate_api_key, ApiKeyValidationResult
 logger = logging.getLogger(__name__)
 
 
-def run_ai_setup(env_vars: dict) -> dict:
+def run_ai_setup(env_vars: dict[str, str]) -> dict[str, str]:
     logger.info("Running AI setup")
     api_key = env_vars.get("GOOGLE_AI_API_KEY", "")
 

@@ -49,7 +49,7 @@ def input_name() -> str | None:
 
 # ===== remove_feed INPUT =====
 
-def input_feed_selection(pager: Pager) -> Feed | None:
+def input_feed_selection(pager: Pager[Feed]) -> Feed | None:
     while True:
         result = select_item(pager, None, prompt="Enter feed number", cancel_word="back")
         

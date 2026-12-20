@@ -86,8 +86,10 @@ AI USAGE
 
 import logging
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from typing import Any, cast
 
-import feedparser
+import feedparser # type: ignore
+import requests
 
 from ._constants import FEEDPARSER_FAIL_COUNT, FEED_WORKERS
 from ._rss_entry_parser import entry_to_article
@@ -143,13 +145,13 @@ def _parse_feed_safe(
 
 def _parse_feed(
         feed_obj: Feed, cache: FeedCache, 
-        session, client: AIClient, blocklist: dict[str, list[str]]
+        session: requests.Session, client: AIClient, blocklist: dict[str, list[str]]
     ) -> list[Article] | None:
     """Top-level entry point. Derives mode, dispatches, updates cache."""
     if not (feed_obj.feed_url and cache.trust_feed_url):
         return discover_and_scrape(feed_obj, session, client, blocklist)
 
-    feed = feedparser.parse(feed_obj.feed_url)
+    feed = cast(Any, feedparser).parse(feed_obj.feed_url)
     if feed.entries:
         return _parse_feedparser_entries(feed.entries, feed_obj, session, client, blocklist)
 
@@ -166,11 +168,11 @@ def _parse_feed(
 
 
 def _parse_feedparser_entries(
-        entries, feed_obj: Feed,
-        session, client: AIClient, blocklist: dict[str, list[str]]
+        entries: list[dict[str, Any]], feed_obj: Feed,
+        session: requests.Session, client: AIClient, blocklist: dict[str, list[str]]
     ) -> list[Article] | None:
     fail_count = 0
-    articles = []
+    articles: list[Article] = []
     for entry in entries:
         if fail_count > FEEDPARSER_FAIL_COUNT:
             return discover_and_scrape(feed_obj, session, client, blocklist)

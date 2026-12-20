@@ -1,4 +1,5 @@
 import re
+from typing import Any
 
 from shared.core import is_valid_url_format
 
@@ -11,7 +12,7 @@ class DraftParsingError(Exception):
 
 # ===== ENTRY POINT =====
 
-def parse_draft(text: str) -> dict:
+def parse_draft(text: str) -> dict[str, Any]:
     lines = text.splitlines()
     headers = _find_headers(lines)
 
@@ -35,7 +36,7 @@ def parse_draft(text: str) -> dict:
     if not summary:
         raise DraftParsingError("Newsletter summary is missing (the text under the title).")
 
-    article_rows = []
+    article_rows: list[dict[str, Any]] = []
     for pos, (start, article_title) in enumerate(articles):
         end = articles[pos + 1][0] if pos + 1 < len(articles) else len(lines)
         article_rows.append(_parse_article_block(article_title, lines[start + 1:end]))
@@ -59,7 +60,7 @@ def _match_header(line: str) -> tuple[int, str] | None:
 
 
 def _find_headers(lines: list[str]) -> list[tuple[int, int, str]]:
-    headers = []
+    headers: list[tuple[int, int, str]] = []
     for i, line in enumerate(lines):
         match = _match_header(line)
         if match:
@@ -70,7 +71,7 @@ def _find_headers(lines: list[str]) -> list[tuple[int, int, str]]:
 
 # ===== ARTICLE PARSING =====
 
-def _parse_article_block(title: str, body: list[str]) -> dict:
+def _parse_article_block(title: str, body: list[str]) -> dict[str, Any]:
     if not title:
         raise DraftParsingError("An article is missing its title (the text after '## ').")
 

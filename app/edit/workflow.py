@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+from typing import Any
 
 from ._parser import parse_draft, DraftParsingError
 
@@ -18,7 +19,7 @@ REDO_MESSAGE = "Please manually undo changes, or undo all."
 
 # ===== ENTRY POINT =====
 
-def run_markdown_edit(context: dict) -> dict:
+def run_markdown_edit(context: dict[str, Any]) -> dict[str, Any]:
     path = DRAFT_FILE
     rewrite = True
 
@@ -41,8 +42,8 @@ def run_markdown_edit(context: dict) -> dict:
 
 # ===== DRAFT RENDERING =====
 
-def _render_draft(context: dict) -> str:
-    lines = [INSTRUCTIONS, f"# {context['title']}", "", context["summary"], ""]
+def _render_draft(context: dict[str, Any]) -> str:
+    lines: list[str] = [INSTRUCTIONS, f"# {context['title']}", "", context["summary"], ""]
     for row in context["article_rows"]:
         lines += [
             f"## {row['title']}", "",
@@ -54,4 +55,4 @@ def _render_draft(context: dict) -> str:
 
 
 def _open_for_editing(path: Path) -> None:
-    os.startfile(path)
+    getattr(os, "startfile")(path)

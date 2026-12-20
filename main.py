@@ -1,5 +1,6 @@
 # Standard library
 import logging
+from typing import Any
 
 # Third-party
 from dotenv import load_dotenv
@@ -37,7 +38,8 @@ def main():
         widgets.banner_figlet()
 
         # --- Ingest ---
-        tqdm.set_lock(tqdm.get_lock())
+        tqdm_cls: Any = tqdm
+        tqdm_cls.set_lock(tqdm_cls.get_lock())
         feeds, caches = persistence.load_feeds_with_caches()
         matched = persistence.match_feeds_to_caches(feeds, caches)
         logger.info(f"Loaded {len(feeds)} feeds")

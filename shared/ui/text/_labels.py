@@ -2,7 +2,7 @@ from ._layout import wrap_text
 from ._truncate import truncate
 
 
-def label_line(label: str, value: str, width: int, *,
+def label_line(label: str, value: str | None, width: int, *,
                sep: str = "", label_width: int | None = None,
                justify: str = "left", overflow: str | None = None) -> str:
     label_width = label_width if label_width else len(str(label))

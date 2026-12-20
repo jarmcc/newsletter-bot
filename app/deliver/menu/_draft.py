@@ -12,7 +12,7 @@ class EmailDraft:
         subject: str | None = None,
         from_: str | None = None,
         address_book: AddressBook | None = None,
-    ):
+    ) -> None:
         self.em = EmailMessage()
         self.address_book = address_book
         self._to = SyncedRecipientList(self, "To")
@@ -25,15 +25,15 @@ class EmailDraft:
             self.from_ = from_
 
     @property
-    def to(self):
+    def to(self) -> "SyncedRecipientList":
         return self._to
 
     @property
-    def cc(self):
+    def cc(self) -> "SyncedRecipientList":
         return self._cc
 
     @property
-    def bcc(self):
+    def bcc(self) -> "SyncedRecipientList":
         return self._bcc
 
     @property
@@ -59,22 +59,22 @@ class EmailDraft:
         return resolved
 
     @property
-    def subject(self):
+    def subject(self) -> str:
         return self.em.get("Subject", "")
 
     @subject.setter
-    def subject(self, value: str):
+    def subject(self, value: str) -> None:
         self._set_header("Subject", value)
 
     @property
-    def from_(self):
+    def from_(self) -> str:
         return self.em.get("From", "")
 
     @from_.setter
-    def from_(self, value: str):
+    def from_(self, value: str) -> None:
         self._set_header("From", value)
 
-    def _set_header(self, header, value):
+    def _set_header(self, header: str, value: str) -> None:
         if not value:
             if header in self.em:
                 del self.em[header]
@@ -85,10 +85,10 @@ class EmailDraft:
         except KeyError:
             self.em[header] = value
 
-    def set_text(self, text: str):
+    def set_text(self, text: str) -> None:
         self.em.set_content(text)
 
-    def set_html(self, html: str):
+    def set_html(self, html: str) -> None:
         self.em.add_alternative(html, subtype="html")
 
     def is_recipients_empty(self) -> bool:
@@ -104,8 +104,8 @@ class EmailDraft:
         self.subject = new
 
     
-class SyncedRecipientList(list):
-    def __init__(self, owner: EmailDraft, header_name: str, values=None):
+class SyncedRecipientList(list[str]):
+    def __init__(self, owner: EmailDraft, header_name: str, values: list[str] | None = None) -> None:
         super().__init__(values or [])
         self._owner = owner
         self._header_name = header_name
@@ -121,10 +121,10 @@ class SyncedRecipientList(list):
             if self._header_name in self._owner.em:
                 del self._owner.em[self._header_name]
 
-    def append(self, value: str):
+    def append(self, value: str) -> None:
         super().append(value)
         self._sync()
 
-    def remove(self, value: str):
+    def remove(self, value: str) -> None:
         super().remove(value)
         self._sync()

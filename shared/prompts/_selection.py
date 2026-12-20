@@ -40,9 +40,6 @@ def select(
     """
     raw = ask(prompt)
 
-    if raw is None:
-        return None
-
     return _parse_selection(raw, len(options))
 
 
@@ -110,7 +107,7 @@ def select_item(
 
 
 def select_with_pagination(
-    options: list,
+    options: Sequence[Any],
     secondary: bool = False,
 ) -> PaginationSelectResult | None:
     """
@@ -130,8 +127,6 @@ def select_with_pagination(
     - None if invalid
     """
     raw = ask()
-    if raw is None:
-        return None
 
     command = raw.upper()
 

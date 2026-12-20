@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from datetime import datetime
+from typing import Any
 
 @dataclass
 class FeedCache:
@@ -9,7 +10,7 @@ class FeedCache:
     last_parsed_at: str | None = None
 
     @classmethod
-    def from_dict(cls, data: dict) -> "FeedCache":
+    def from_dict(cls, data: dict[str, Any]) -> "FeedCache":
         return cls(
             name=data["name"],
             trust_feed_url=data.get("trust_feed_url", True),

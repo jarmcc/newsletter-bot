@@ -31,16 +31,17 @@ def run_sender_settings() -> None:
     logger.info("Sender settings closed")
 
         
-def _edit_sender_details(env_vars: dict) -> dict:
+def _edit_sender_details(env_vars: dict[str, str]) -> dict[str, str]:
     if prompt_and_save_sender_details(env_vars, cancel_word="back"):
         time.sleep(PAUSE_SHORT)
     return read_env()
 
 
-def _handle_user_input(user_input: int | None, env_vars: dict) -> bool:
+def _handle_user_input(user_input: int | None, env_vars: dict[str, str]) -> bool:
     match user_input:
         case 0: env_vars = _edit_sender_details(env_vars)
         case 1: return True
+        case _: pass
     return False
 
 

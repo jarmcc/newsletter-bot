@@ -67,6 +67,7 @@ def _handle_main_input(option: int | None) -> State | None:
         case 0: return None
         case 1: return State.SETTINGS
         case 2: raise UserExitError("Exited from main menu.")
+        case _: pass
     return State.MAIN
 
 
@@ -78,6 +79,7 @@ def _handle_settings_input(option: int | None) -> State:
         case 3: run_blocklist_manager()
         case 4: run_recipient_manager()
         case 5: return State.MAIN
+        case _: pass
     return State.SETTINGS
 
 

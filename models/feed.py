@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from typing import Any
 
 @dataclass
 class Feed:
@@ -7,7 +8,7 @@ class Feed:
     feed_url: str | None
 
     @classmethod
-    def from_dict(cls, data: dict) -> "Feed":
+    def from_dict(cls, data: dict[str, Any]) -> "Feed":
         # --- Oldest format: type = "RSS" | "NON-RSS", optional scrape_content ---
         if "type" in data:
             is_non_rss = data["type"] == "NON-RSS"
@@ -33,5 +34,5 @@ class Feed:
             feed_url=data.get("feed_url"),
         )
 
-    def to_dict(self) -> dict:
+    def to_dict(self) -> dict[str, Any]:
         return {"name": self.name, "site_url": self.site_url, "feed_url": self.feed_url}

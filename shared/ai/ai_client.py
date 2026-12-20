@@ -1,4 +1,5 @@
 import logging
+from typing import Any
 
 from google import genai
 
@@ -66,7 +67,7 @@ class GemmaClient(AIClient):
             raise ValueError(f"Unknown Gemma model: {model}")
         limits = GEMMA_LIMITS[model]
         super().__init__(model=model, rpd=limits['rpd'], tpm=limits['tpm'])
-        self.client = genai.Client(api_key=api_key)
+        self.client: Any = genai.Client(api_key=api_key)
         self.rpm = limits['rpm']
 
     @classmethod

@@ -20,7 +20,7 @@ def load_address_book() -> dict[str, Any]:
     return address_book
 
 
-def save_address_book(data: dict) -> None:
+def save_address_book(data: dict[str, Any]) -> None:
     logger.debug(f"Saving address book to {ADDRESS_BOOK_FILE}")
     overwrite_file_data(data, ADDRESS_BOOK_FILE)
     logger.debug("Address book saved")

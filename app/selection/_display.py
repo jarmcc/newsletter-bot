@@ -3,7 +3,7 @@ from shared.ui import widgets, screen
 from shared.core import Pager
 
 
-def _list_info(pager: Pager):
+def _list_info(pager: Pager[Article]) -> tuple[list[str], int, int, int]:
     items, start = pager.get_page_items()
     titles = [a.title for a in items]
     list_height = len(titles) if titles else 1
@@ -11,7 +11,7 @@ def _list_info(pager: Pager):
     return titles, start, list_height, footer_height
 
 
-def _render_panel(title: str, titles: list[str], start: int, pager: Pager, list_height: int, footer_height: int, target_height: int, empty_message: str, letters: bool = False):
+def _render_panel(title: str, titles: list[str], start: int, pager: Pager[Article], list_height: int, footer_height: int, target_height: int, empty_message: str, letters: bool = False) -> None:
     widgets.section_header(title)
     widgets.blank()
     widgets.enumerated_list(start + 1, titles, empty_message=empty_message, overflow="truncate", letters=letters)
@@ -25,7 +25,7 @@ def _render_panel(title: str, titles: list[str], start: int, pager: Pager, list_
     screen.divider()
 
 
-def display_all_articles(available: Pager, selected: Pager) -> None:
+def display_all_articles(available: Pager[Article], selected: Pager[Article]) -> None:
     a_titles, a_start, a_list_height, a_footer_height = _list_info(available)
     s_titles, s_start, s_list_height, s_footer_height = _list_info(selected)
     target_height = max(a_list_height + a_footer_height, s_list_height + s_footer_height)
@@ -50,7 +50,7 @@ def display_options(options: list[str]) -> None:
     widgets.blank()
 
 
-def display_article_list(pager: Pager, letters: bool = False, empty_message: str = "Nothing to show."):
+def display_article_list(pager: Pager[Article], letters: bool = False, empty_message: str = "Nothing to show.") -> None:
     titles, start, _, _ = _list_info(pager)
     screen.clear()
     screen.divider()
@@ -65,7 +65,7 @@ def display_article_details(article: Article) -> None:
     pub_date = article.pub_date.strftime("%d/%m/%Y") if article.pub_date else "Not set"
     tags = ", ".join(article.tags or [])
     labels = ["Title:", "Date:", "Source:", "Link:", "Tags:", "Summary:"]
-    values = [article.title, pub_date, article.source, article.link, tags, article.summary]
+    values: list[str] = [article.title, pub_date, article.source or "", article.link or "", tags, article.summary or ""]
 
     screen.clear()
     screen.divider()
@@ -75,7 +75,7 @@ def display_article_details(article: Article) -> None:
     screen.divider()
 
 
-def display_confirm(selected: Pager) -> None:
+def display_confirm(selected: Pager[Article]) -> None:
     screen.clear()
     widgets.section_header("SELECTED ARTICLES")
     widgets.blank()

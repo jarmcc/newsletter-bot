@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Any, Callable, TYPE_CHECKING
+from typing import Any, Callable, TYPE_CHECKING, cast
 
 from trafilatura.settings import Document
 
@@ -38,7 +38,7 @@ def parse_date(raw_date: Any) -> datetime | None:
 
 
 def normalise_trafilatura_result(
-    result: Document | dict[str, Any] | None,
+    result: object,
 ) -> tuple[str | None, str | None, datetime | None]:
     """Convert Trafilatura's Document/dict outputs into a uniform shape."""
     if result is None:
@@ -48,7 +48,8 @@ def normalise_trafilatura_result(
         return result.text, result.title, parse_date(result.date)
 
     if isinstance(result, dict):
-        return result.get("text"), result.get("title"), parse_date(result.get("date"))
+        data = cast(dict[str, Any], result)
+        return data.get("text"), data.get("title"), parse_date(data.get("date"))
 
     return None, None, None
 
@@ -66,7 +67,7 @@ def enrich_extraction_with_ai(
     pub_date: datetime | None,
     content: str | None,
     client: "AIClient",
-    ai_extract: Callable[[str, bool, bool, bool, "AIClient"], dict | None],
+    ai_extract: Callable[[str, bool, bool, bool, "AIClient"], dict[str, Any] | None],
     url: str | None = None,
 ) -> tuple[str | None, str | None, datetime | None]:
     need_title = not bool(title and str(title).strip())

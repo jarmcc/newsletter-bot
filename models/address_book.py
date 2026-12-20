@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from typing import Any
 
 
 @dataclass
@@ -16,16 +17,17 @@ class AddressBook:
         return len(self.groups)
 
     @classmethod
-    def from_dict(cls, data: dict) -> "AddressBook":
+    def from_dict(cls, data: dict[str, Any]) -> "AddressBook":
         # --- Old format: groups and ungrouped split ---
         if "groups" in data or "ungrouped" in data:
-            groups = [Group(name=n, members=m) for n, m in data.get("groups", {}).items()]
+            raw_groups = data.get("groups", {})
+            groups = [Group(name=n, members=m) for n, m in raw_groups.items()]
             return cls(groups=groups)
 
         # --- Current format ---
         return cls(groups=[Group(name=n, members=m) for n, m in data.items()])
 
-    def to_dict(self) -> dict:
+    def to_dict(self) -> dict[str, list[str]]:
         return {g.name: g.members for g in self.groups}
 
     def get_group_by_name(self, name: str) -> Group | None:

@@ -1,4 +1,5 @@
 import os
+import subprocess
 
 from .constants import CENTER_MARGIN, WIDTH
 from .text import apply_margin
@@ -6,7 +7,10 @@ from .render_context import RenderOptions, current_render
 
 
 def clear() -> None:
-    os.system('cls' if os.name == 'nt' else 'clear')
+    if os.name == "nt":
+        subprocess.run(["cmd", "/c", "cls"], check=False)
+    else:
+        subprocess.run(["clear"], check=False)
 
 
 def divider(*, render: RenderOptions | None = None) -> None:

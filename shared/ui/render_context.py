@@ -31,11 +31,11 @@ def current_render() -> RenderOptions:
     return _CURRENT_RENDER.get()
 
 
-def set_current_render(render: RenderOptions) -> Token:
+def set_current_render(render: RenderOptions) -> Token[RenderOptions]:
     return _CURRENT_RENDER.set(render)
 
 
-def reset_current_render(token: Token) -> None:
+def reset_current_render(token: Token[RenderOptions]) -> None:
     _CURRENT_RENDER.reset(token)
 
 

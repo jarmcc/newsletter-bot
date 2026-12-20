@@ -36,3 +36,4 @@ def view_group_members(name: str, members: list[str]) -> None:
         match raw.strip().upper():
             case "N": pager.next_page()
             case "P": pager.prev_page()
+            case _: pass

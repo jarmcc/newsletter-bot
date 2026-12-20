@@ -16,7 +16,7 @@ _VALIDATION_ERRORS = {
 }
 
 
-def prompt_and_save_api_key(env_vars: dict, *, cancel_word: str | None) -> bool:
+def prompt_and_save_api_key(env_vars: dict[str, str], *, cancel_word: str | None) -> bool:
     """Prompt until a valid key is entered (or the user cancels), then persist it.
     Returns True if saved, False if cancelled. Writes to disk itself — callers
     don't need to call write_env afterward."""

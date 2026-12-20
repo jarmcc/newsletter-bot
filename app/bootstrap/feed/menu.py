@@ -37,7 +37,7 @@ def run_feed_manager() -> None:
     
 def _handle_user_input(
         user_input: PaginationSelectResult | None,
-        pager: Pager, 
+        pager: Pager[Feed], 
         feeds: list[Feed],
         feed_caches: list[FeedCache]
     ) -> bool:
@@ -55,4 +55,5 @@ def _handle_user_input(
         case 1: remove_feed(pager, feeds, feed_caches)
         case 2: view_feed(pager, feed_caches)
         case 3: return confirmation("Confirm feeds?")
+        case _: pass
     return False

@@ -2,6 +2,7 @@ import os
 import webbrowser
 from datetime import datetime
 from pathlib import Path
+from typing import Any
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from mjml import mjml2html
@@ -15,7 +16,7 @@ def preview_newsletter(path: Path) -> None:
     webbrowser.open_new_tab(f"file://{os.path.abspath(path)}")
 
 
-def render_newsletter(context: dict) -> str:
+def render_newsletter(context: dict[str, Any]) -> str:
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATES_DIR)),
         autoescape=select_autoescape(['html', 'xml'])

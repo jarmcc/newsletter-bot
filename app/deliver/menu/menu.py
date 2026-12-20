@@ -1,3 +1,6 @@
+from email.message import EmailMessage
+from pathlib import Path
+
 from ._controller import MenuController
 from ._state import State
 from ._views import show_main_menu, show_edit_menu, show_recipient_menu, show_address_book
@@ -5,7 +8,7 @@ from ._views import show_main_menu, show_edit_menu, show_recipient_menu, show_ad
 from shared.ui import screen
 
 
-def send_menu(subject, path, html):
+def send_menu(subject: str, path: Path, html: str) -> tuple[EmailMessage, list[str]]:
     controller = MenuController(subject, path, html)
 
     while controller.state:

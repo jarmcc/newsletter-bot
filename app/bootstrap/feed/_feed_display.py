@@ -1,5 +1,7 @@
+from collections.abc import Callable
 from dataclasses import asdict, fields
 from datetime import datetime
+from typing import Any
 
 from models import Feed, FeedCache
 from shared.core import Pager
@@ -15,7 +17,7 @@ FEED_CACHE_FIELD_LABELS = {
     "last_parsed_at": "Last parsed at:",
     "consecutive_failures": "Consecutive failures:",
 }
-FEED_CACHE_VALUE_TRANSFORMS = {
+FEED_CACHE_VALUE_TRANSFORMS: dict[str, Callable[[Any], str | None]] = {
     "trust_feed_url": lambda x: "Using RSS feed" if x else "RSS unavailable — scraping site directly",
     "last_parsed_at": lambda x: datetime.fromisoformat(x).strftime("%d/%m/%Y") if x else "Never parsed",
     "consecutive_failures": lambda x: None if x == 0 else f"⚠ Failed {x} run{'s in a row' if x != 1 else ''}",
@@ -24,7 +26,7 @@ FEED_CACHE_VALUE_TRANSFORMS = {
 
 # ===== FEED SECTIONS =====
 
-def render_feed_section(pager: Pager, options: list[str]) -> None:
+def render_feed_section(pager: Pager[Feed], options: list[str]) -> None:
     widgets.banner("LIST OF FEEDS", clear=True)
     widgets.blank()
     _render_feed_list(pager)
@@ -38,7 +40,7 @@ def render_feed_section(pager: Pager, options: list[str]) -> None:
     widgets.blank()
 
 
-def render_remove_section(pager: Pager) -> None:
+def render_remove_section(pager: Pager[Feed]) -> None:
     widgets.banner("SELECT FEED TO REMOVE", clear=True)
     widgets.blank()
     _render_feed_list(pager)
@@ -49,7 +51,7 @@ def render_remove_section(pager: Pager) -> None:
 
 # ===== FEED DISPLAY =====
 
-def _render_feed_list(pager: Pager) -> None:
+def _render_feed_list(pager: Pager[Feed]) -> None:
     feeds, start = pager.get_page_items()
     feed_names = [feed.name for feed in feeds]
     
@@ -70,7 +72,7 @@ def _render_feed_section(feed: Feed) -> None:
 
 def _render_feed_cache_section(feed_cache: FeedCache) -> None:
     data = asdict(feed_cache)
-    labels_and_values = []
+    labels_and_values: list[tuple[str, str]] = []
 
     for field in fields(feed_cache):
         if field.name not in FEED_CACHE_VALUE_TRANSFORMS:

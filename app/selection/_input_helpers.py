@@ -5,8 +5,8 @@ from shared.core import Pager
 
 
 def input_article_selection(
-        primary: Pager, secondary: Pager | None = None, 
-        *, prompt = "Enter article number or letter", letters: bool = False) -> Article | None:
+        primary: Pager[Article], secondary: Pager[Article] | None = None, 
+        *, prompt: str = "Enter article number or letter", letters: bool = False) -> Article | None:
 
     while True:
         result = select_item(

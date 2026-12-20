@@ -1,4 +1,5 @@
 import logging
+from typing import Any, cast
 
 from path_config import CONFIG_DIR
 from models.config import Config
@@ -13,10 +14,12 @@ CONFIG_FILE = CONFIG_DIR / "config.json"
 
 def load_config() -> Config:
     logger.debug(f"Loading config from {CONFIG_FILE}")
-    raw = load_file_data(CONFIG_FILE, default={})
-    if not isinstance(raw, dict):
-        logger.warning(f"Unexpected config format {type(raw).__name__}; using defaults")
-        raw = {}
+    loaded = load_file_data(CONFIG_FILE, default={})
+    if not isinstance(loaded, dict):
+        logger.warning(f"Unexpected config format {type(loaded).__name__}; using defaults")
+        raw: dict[str, Any] = {}
+    else:
+        raw = cast(dict[str, Any], loaded)
 
     config = Config(
         ai_ready=raw.get("ai_ready", False),

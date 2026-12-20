@@ -83,7 +83,7 @@ def process_articles(
     max_attempts: int = 2
 ) -> list[Article]:
     logger.info(f"Processing {len(articles)} articles")
-    successful = []
+    successful: list[Article] = []
     halt = threading.Event()  # shared flag to signal early stop
 
     def process_one(article: Article) -> tuple[Article, EnrichResult]:
